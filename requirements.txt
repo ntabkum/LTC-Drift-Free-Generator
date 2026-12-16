@@ -1,0 +1,7 @@
+flask>=3.0
+numpy>=1.26
+ntplib>=0.4
+requests>=2.31
+sounddevice>=0.4.6
+psutil>=5.9
+waitress>=3.0
