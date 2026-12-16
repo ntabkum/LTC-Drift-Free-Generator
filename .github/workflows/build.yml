@@ -25,9 +25,9 @@ jobs:
             label: windows-x64
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -98,7 +98,7 @@ jobs:
           Compress-Archive -Path dist/NavTime.exe `
             -DestinationPath "NavTime-${{ steps.ver.outputs.version }}-${{ matrix.label }}.zip"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: NavTime-${{ matrix.label }}
           path: NavTime-${{ steps.ver.outputs.version }}-${{ matrix.label }}.zip
@@ -112,7 +112,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: release
           merge-multiple: true
@@ -123,7 +123,7 @@ jobs:
           sha256sum *.zip > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: NavTime ${{ github.ref_name }}
           generate_release_notes: true
